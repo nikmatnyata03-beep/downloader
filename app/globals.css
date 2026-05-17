@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --cream: #F5F0E8;
+  --cream2: #EDE7D9;
+  --cream3: #E0D8C8;
+  --ink: #1C1A14;
+  --ink2: #3D3A30;
+  --ink3: #6B6658;
+  --copper: #B5622A;
+  --copper-light: #F0DDD0;
+  --rule: #C8BFA8;
+  --serif: 'DM Serif Display', serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'Instrument Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: repeating-linear-gradient(to bottom, transparent, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; bottom: 0; left: 72px;
+  width: 1px;
+  background: rgba(181, 98, 42, 0.18);
+  pointer-events: none;
+  z-index: 0;
+}

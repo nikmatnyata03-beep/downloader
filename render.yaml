@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: mediadl
+    env: node
+    region: singapore   # pilih region terdekat Indonesia
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: QSTASH_TOKEN
+        sync: false   # isi manual di Render dashboard
